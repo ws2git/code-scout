@@ -1,0 +1,23 @@
+name: 'Code Scout'
+description: 'Automated code review Action to approve PRs, comment, or request changes.'
+author: 'rmottanet'
+branding:
+  icon: 'git-pull-request'
+  color: 'orange'
+inputs:
+  pull_request_url:
+    description: 'URL completa da pull request'
+    required: true
+  event:
+    description: 'Tipo de review (comment, approve, request_changes)'
+    required: true
+  body:
+    description: 'Mensagem do review'
+    required: true
+  github-token:
+    description: 'GitHub token for authentication'
+    required: true
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
